@@ -1,0 +1,61 @@
+{
+  "updated": "2026-12-08",
+  "vercelTeam": "https://vercel.com/amr-samir-s-projects",
+  "github": "https://github.com/Amrsamiredris",
+  "groups": [
+    {
+      "key": "ventures",
+      "name": "Ventures and products",
+      "sites": [
+        { "name": "amrsamir.me", "what": "This site", "urls": ["https://amrsamir.me"], "vercel": "amrsamir-os", "repo": "amrsamir-os", "status": "live", "note": "www, cv, events, marketing, ai and admin sub-addresses redirect here." },
+        { "name": "Seatwise UAE", "what": "3D seat picker for UAE venues", "urls": ["https://seatwise-uae.vercel.app"], "vercel": "seatwise-uae", "repo": "", "status": "live", "note": "No GitHub repo yet. Source is on the MacBook." },
+        { "name": "YE Abu Dhabi seats", "what": "Concert seat picker", "urls": ["https://ye-abu-dhabi-seats.vercel.app"], "vercel": "ye-abu-dhabi-seats", "repo": "ye-abu-dhabi-seats", "status": "live", "note": "" },
+        { "name": "Inkdesk", "what": "Free PDF toolkit", "urls": ["https://inkdeskpdf.vercel.app"], "vercel": "inkdesk", "repo": "inkdesk", "status": "live", "note": "" },
+        { "name": "Games for Brands", "what": "Branded mini-games agency", "urls": ["https://games-for-brands.vercel.app"], "vercel": "games-for-brands", "repo": "games-for-brands", "status": "live", "note": "" },
+        { "name": "Games for People", "what": "Phone-controlled party games", "urls": ["https://games-for-people.vercel.app"], "vercel": "games-for-people", "repo": "games-for-brands", "status": "live", "note": "Shares the Games for Brands repo." },
+        { "name": "DS-01 Synth", "what": "DualSense synth, CD and stem player", "urls": ["https://ds01-synth.vercel.app"], "vercel": "ds01-synth", "repo": "ds01-synth", "status": "live", "note": "" },
+        { "name": "Layerwise", "what": "AI company site", "urls": ["https://layerwise-website.vercel.app"], "vercel": "layerwise-website", "repo": "layerwise-website", "status": "live", "note": "" },
+        { "name": "Paybook", "what": "Invoices and supplier vouchers", "urls": ["https://paybook-psi.vercel.app"], "vercel": "paybook", "repo": "paybook", "status": "live", "note": "" },
+        { "name": "Event Sim Lab", "what": "Crowd and stage simulations", "urls": ["https://event-sim-lab.vercel.app"], "vercel": "event-sim-lab", "repo": "event-sim-lab", "status": "live", "note": "" },
+        { "name": "Eventechs", "what": "Event-tech agency site", "urls": ["https://eventechs.vercel.app"], "vercel": "eventechs", "repo": "eventechs-website", "status": "live", "note": "" }
+      ]
+    },
+    {
+      "key": "work",
+      "name": "Work tools",
+      "sites": [
+        { "name": "Class Act Claims", "what": "Expense reimbursement tracker", "urls": ["https://class-act-expense-tracker.vercel.app"], "vercel": "class-act-expense-tracker", "repo": "class-act-expense-tracker", "status": "check", "note": "Uses the same archived database as the admin area." },
+        { "name": "Attendance app", "what": "Attendance with OCR and master sheet", "urls": ["https://attendanceapp-delta.vercel.app"], "vercel": "attendance_app", "repo": "attendance-ai-platform", "status": "live", "note": "" },
+        { "name": "SZSF warnings", "what": "Warnings log", "urls": ["https://szsf-warnings.vercel.app"], "vercel": "szsf-warnings", "repo": "szsf-warnings", "status": "live", "note": "" },
+        { "name": "SZF radio log", "what": "Radio handoff log", "urls": ["https://szf-radio-log.vercel.app"], "vercel": "szf-radio-log", "repo": "szf-radio-log", "status": "live", "note": "" },
+        { "name": "Skill dictionary", "what": "Skill dictionary", "urls": ["https://skill-dictionary-as.vercel.app"], "vercel": "skill-dictionary", "repo": "skill-dictionary", "status": "live", "note": "" }
+      ]
+    },
+    {
+      "key": "clients",
+      "name": "Clients and experiments",
+      "sites": [
+        { "name": "Lidaco shop", "what": "Client site", "urls": ["https://lidaco.shop", "https://lidaco-v2.vercel.app"], "vercel": "lidaco-v2", "repo": "lidaco-V2", "status": "live", "note": "" },
+        { "name": "Lidaco (v1)", "what": "Earlier Lidaco site", "urls": ["https://lidaco-website.vercel.app"], "vercel": "lidaco-website", "repo": "lidaco-website", "status": "live", "note": "Superseded by lidaco.shop." },
+        { "name": "LeaseLens AI", "what": "Lease analysis demo", "urls": ["https://leaselens-ai-ae.vercel.app"], "vercel": "leaselens-ai", "repo": "leaselens-ai", "status": "live", "note": "" },
+        { "name": "Event ticketing SaaS", "what": "White-label ticketing foundation", "urls": ["https://event-ticketing-saas-white-label.vercel.app"], "vercel": "event-ticketing-saas-white-label", "repo": "event-ticketing-saas-white-label", "status": "live", "note": "" },
+        { "name": "Egypt vs Argentina bets", "what": "Match prediction ledger", "urls": ["https://egypt-argentina-bets.vercel.app"], "vercel": "egypt-argentina-bets", "repo": "egypt-argentina-bets", "status": "live", "note": "" }
+      ]
+    },
+    {
+      "key": "paused",
+      "name": "Paused (old versions)",
+      "sites": [
+        { "name": "amrsamir.me (old)", "what": "August site", "urls": ["https://amrsamir-me-final.vercel.app"], "vercel": "amrsamir-me-final", "repo": "amrsamir.me-final", "status": "paused", "note": "" },
+        { "name": "amrsamir-me-website", "what": "Earlier site build", "urls": ["https://amrsamir-me-website.vercel.app"], "vercel": "amrsamir-me-website", "repo": "amrsamir-me-website", "status": "paused", "note": "" },
+        { "name": "Live-fix copy", "what": "Hotfix copy", "urls": ["https://amrsamir-me-website-live-fix.vercel.app"], "vercel": "amrsamir-me-website-live-fix", "repo": "", "status": "paused", "note": "" },
+        { "name": "amrsamirsite", "what": "June site", "urls": ["https://amrsamirsite.vercel.app"], "vercel": "amrsamirsite", "repo": "amrsamirsite", "status": "paused", "note": "" },
+        { "name": "Portfolio (June)", "what": "June portfolio", "urls": ["https://amr-samir-portfolio.vercel.app"], "vercel": "amr-samir-portfolio", "repo": "amr-samir-portfolio-june2026", "status": "paused", "note": "" },
+        { "name": "Coming soon page", "what": "Placeholder", "urls": ["https://amrsamir-norris-coming-soon.vercel.app"], "vercel": "amrsamir-norris-coming-soon", "repo": "", "status": "paused", "note": "" },
+        { "name": "amrsamir-tools", "what": "Tools page", "urls": ["https://amrsamir-tools.vercel.app"], "vercel": "amrsamir-tools", "repo": "", "status": "paused", "note": "" },
+        { "name": "amrsamir-shop", "what": "Shop page", "urls": ["https://amrsamir-shop.vercel.app"], "vercel": "amrsamir-shop", "repo": "", "status": "paused", "note": "" },
+        { "name": "Invoicing tool", "what": "Old invoice generator", "urls": ["https://invoicing-tool-amr-samir.vercel.app"], "vercel": "invoicing-tool-amr-samir", "repo": "invoicing-tool-amr-samir", "status": "paused", "note": "Paybook replaces it." }
+      ]
+    }
+  ]
+}

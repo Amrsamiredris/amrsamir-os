@@ -5,6 +5,7 @@ import { SignOutButton } from "./SignOutButton";
 
 const NAV = [
   { href: "/admin", label: "Overview", key: "overview" },
+  { href: "/admin/sites", label: "My sites", key: "sites" },
   { href: "/admin/messages", label: "Messages", key: "messages" },
   { href: "/keystatic", label: "Edit website", key: "edit" },
   { href: "/admin/security", label: "Security", key: "security" },
