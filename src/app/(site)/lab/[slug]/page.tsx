@@ -47,7 +47,7 @@ export default async function LabItem({ params }: PageProps<"/lab/[slug]">) {
                   </a>
                 ) : (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img src={i.cover} alt={`${i.title}`} className="block w-full rounded-[var(--radius-inner)]" loading="lazy" />
+                  <img src={i.cover} alt={`${i.title}`} data-zoom className="block w-full rounded-[var(--radius-inner)]" loading="lazy" />
                 )}
                 {i.url ? <figcaption className="subtle mt-2 text-[12px]">{i.url.replace(/^https?:\/\//, "")}</figcaption> : null}
               </figure>

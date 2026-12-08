@@ -40,14 +40,21 @@ function ridge(d: Dune, u: number) {
  * with smoothing off. Ridge heights only depend on the column, so they're computed once per column.
  * ~30x less work than painting each cell with fillRect, and PNG encoding runs async via toBlob.
  */
-function render(width: number, height: number, dpr: number): Promise<Blob | null> {
+type Mask = { url: string; w: number; h: number };
+
+/**
+ * Sharpness: every dither cell is drawn as a whole number of device pixels, and the mask is shown at
+ * exactly that size (never stretched to 100% of the viewport). Stretching by even 1–2 px resamples
+ * the dots and makes them soft and shimmery, especially at 125%/150% Windows scaling.
+ */
+function render(width: number, height: number, dpr: number): Promise<{ blob: Blob | null; w: number; h: number }> {
   const cols = Math.ceil(width / CELL);
   const rows = Math.ceil(height / CELL);
   const small = document.createElement("canvas");
   small.width = cols;
   small.height = rows;
   const sctx = small.getContext("2d");
-  if (!sctx) return Promise.resolve(null);
+  if (!sctx) return Promise.resolve({ blob: null, w: 0, h: 0 });
   const img = sctx.createImageData(cols, rows);
   const data = img.data;
 
@@ -77,7 +84,7 @@ function render(width: number, height: number, dpr: number): Promise<Blob | null
     for (let c = 0; c < cols; c++) {
       const x = c * CELL;
       // sky: sparse, thickening toward the horizon
-      let I = 0.016 + 0.08 * v * v;
+      let I = 0.006 + 0.06 * v * v; // calmer sky so windows read crisp on top
       // sun + halo
       const d = Math.sqrt((x - sunX) * (x - sunX) + dy * dy);
       if (d < sunR) I = 0.86;
@@ -95,15 +102,17 @@ function render(width: number, height: number, dpr: number): Promise<Blob | null
   }
   sctx.putImageData(img, 0, 0);
 
-  const px = CELL * dpr;
+  const px = Math.max(1, Math.round(CELL * dpr)); // whole device pixels per cell
   const canvas = document.createElement("canvas");
-  canvas.width = Math.round(cols * px);
-  canvas.height = Math.round(rows * px);
+  canvas.width = cols * px;
+  canvas.height = rows * px;
   const ctx = canvas.getContext("2d");
-  if (!ctx) return Promise.resolve(null);
+  if (!ctx) return Promise.resolve({ blob: null, w: 0, h: 0 });
   ctx.imageSmoothingEnabled = false;
   ctx.drawImage(small, 0, 0, canvas.width, canvas.height);
-  return new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+  const w = canvas.width / dpr;
+  const h = canvas.height / dpr;
+  return new Promise((resolve) => canvas.toBlob((blob) => resolve({ blob, w, h }), "image/png"));
 }
 
 /** Run after the page is interactive, so the wallpaper never competes with hydration. */
@@ -114,7 +123,7 @@ function whenIdle(fn: () => void) {
 }
 
 export function Wallpaper() {
-  const [mask, setMask] = useState<string>("");
+  const [mask, setMask] = useState<Mask | null>(null);
   const timer = useRef<number | undefined>(undefined);
 
   useEffect(() => {
@@ -124,12 +133,12 @@ export function Wallpaper() {
     const draw = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       last = { w: window.innerWidth, h: window.innerHeight };
-      render(last.w, last.h, dpr).then((blob) => {
+      render(last.w, last.h, dpr).then(({ blob, w, h }) => {
         if (!alive || !blob) return;
         const next = URL.createObjectURL(blob);
         if (url) URL.revokeObjectURL(url);
         url = next;
-        setMask(next);
+        setMask({ url: next, w, h });
       });
     };
     whenIdle(draw);
@@ -155,7 +164,12 @@ export function Wallpaper() {
         data-ready={mask ? "true" : "false"}
         style={
           mask
-            ? { WebkitMaskImage: `url(${mask})`, maskImage: `url(${mask})` }
+            ? {
+                WebkitMaskImage: `url(${mask.url})`,
+                maskImage: `url(${mask.url})`,
+                WebkitMaskSize: `${mask.w}px ${mask.h}px`,
+                maskSize: `${mask.w}px ${mask.h}px`,
+              }
             : undefined
         }
       />

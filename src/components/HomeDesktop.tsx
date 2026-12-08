@@ -10,6 +10,7 @@ import { DOORS, type DoorSlug } from "@/lib/doors";
 import { EventPool } from "./EventPool";
 import { TrackedLink } from "./TrackedLink";
 import { BrandStrip } from "./BrandStrip";
+import { MagneticText } from "./MagneticText";
 import type { PoolEvent } from "@/lib/pool";
 
 
@@ -174,7 +175,9 @@ function AboutBody({ name, headline, about, location, languages, brands, compani
           {initials}
         </div>
         <div className="min-w-0">
-          <h1 className="display text-[clamp(40px,4.4vw,60px)]">{name}</h1>
+          <h1 className="display text-[clamp(40px,4.4vw,60px)]">
+            <MagneticText text={name} />
+          </h1>
         </div>
       </div>
       <p className="mt-5 text-[19px] leading-[1.35] font-medium tracking-[-0.01em]" style={{ fontFamily: "var(--font-display)" }}>
