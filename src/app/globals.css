@@ -692,25 +692,46 @@ dt.subtle {
   }
 }
 
+/* Desktop icons fill a column from the top right, then wrap leftwards into a new column
+   (like Finder) instead of running under the dock on short screens. */
+.desk-icons {
+  position: absolute;
+  top: 18px;
+  right: 14px;
+  bottom: 14px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap-reverse;
+  align-content: flex-start;
+  gap: 4px 6px;
+}
 .desk-icon {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   width: 92px;
-  padding: 6px 4px;
+  padding: 6px 2px 4px;
   border-radius: 8px;
   text-align: center;
   font-size: 12px;
   font-weight: 500;
   color: var(--label);
+  outline: none;
 }
-.desk-icon span:last-child {
-  padding: 1px 7px;
-  border-radius: 5px;
-  line-height: 1.3;
+.desk-label {
+  line-height: 1.45;
+  max-width: 88px;
+}
+/* The pill hugs each wrapped line, like a macOS desktop label */
+.desk-label > span {
+  padding: 1px 6px;
+  border-radius: 4px;
   background: var(--glass-strong);
-  box-shadow: 0 0 0 0.5px var(--hairline), 0 2px 6px -3px rgb(16 18 24 / 0.25);
+  box-shadow: 0 0 0 0.5px var(--hairline);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
   transition: background 140ms ease, color 140ms ease;
 }
 .desk-icon .app-icon {
@@ -720,10 +741,27 @@ dt.subtle {
   transform: translateY(-2px) scale(1.04);
   filter: drop-shadow(0 8px 10px rgb(16 18 24 / 0.22));
 }
-.desk-icon:hover span:last-child,
-.desk-icon:focus-visible span:last-child {
+.desk-icon:focus-visible .app-icon {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 3px;
+  border-radius: 13px;
+}
+.desk-icon:hover .desk-label > span,
+.desk-icon:focus-visible .desk-label > span {
   background: var(--accent);
   color: #fff;
+  box-shadow: none;
+}
+
+/* A scroll area cut by its window: fade the last rows so the cut reads as "more below" */
+.scroll-fade {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 44px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 44px), transparent);
+  scrollbar-gutter: stable;
+}
+.scroll-fade:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: -2px;
 }
 
 /* Finder list */
@@ -995,15 +1033,17 @@ dt.subtle {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  /* No auto-scroll: one row the visitor can scroll sideways, so the strip never grows tall */
   .brand-strip {
-    -webkit-mask-image: none;
-    mask-image: none;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .brand-strip::-webkit-scrollbar {
+    display: none;
   }
   .brand-track {
     animation: none;
-    flex-wrap: wrap;
-    width: auto;
-    gap: 18px 32px;
+    padding-inline: 24px;
   }
   .brand-item[aria-hidden="true"] {
     display: none;

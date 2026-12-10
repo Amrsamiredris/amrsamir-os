@@ -20,10 +20,10 @@ const CELL = 3; // CSS px per dither cell
 type Dune = { base: number; amp: number; freq: number; phase: number; light: number };
 
 const DUNES: Dune[] = [
-  { base: 0.56, amp: 0.035, freq: 0.9, phase: 0.1, light: 0.1 },
-  { base: 0.66, amp: 0.05, freq: 0.7, phase: 0.55, light: 0.16 },
-  { base: 0.78, amp: 0.055, freq: 0.55, phase: 0.2, light: 0.23 },
-  { base: 0.9, amp: 0.06, freq: 0.45, phase: 0.8, light: 0.3 },
+  { base: 0.56, amp: 0.035, freq: 0.9, phase: 0.1, light: 0.06 },
+  { base: 0.66, amp: 0.05, freq: 0.7, phase: 0.55, light: 0.1 },
+  { base: 0.78, amp: 0.055, freq: 0.55, phase: 0.2, light: 0.15 },
+  { base: 0.9, amp: 0.06, freq: 0.45, phase: 0.8, light: 0.2 },
 ];
 
 function ridge(d: Dune, u: number) {
@@ -62,7 +62,7 @@ function render(width: number, height: number, dpr: number): Promise<{ blob: Blo
   const sunX = width * 0.74;
   const sunY = height * 0.3;
   const sunR = minSide * 0.085;
-  const halo = minSide * 0.05;
+  const halo = minSide * 0.045;
   const edge = 1.6 / rows;
 
   // per-column ridge height and light, per dune
@@ -94,7 +94,7 @@ function render(width: number, height: number, dpr: number): Promise<{ blob: Blo
         const yk = ridgeY[i][c];
         if (v >= yk) {
           I = DUNES[i].light + ridgeLit[i][c] + 0.1 * Math.min(1, (v - yk) / 0.12);
-          if (v - yk < edge) I = 0.97;
+          if (v - yk < edge) I = 0.8;
         }
       }
       if (I > (BAYER8[(r & 7) * 8 + (c & 7)] + 0.5) / 64) data[(r * cols + c) * 4 + 3] = 255;
