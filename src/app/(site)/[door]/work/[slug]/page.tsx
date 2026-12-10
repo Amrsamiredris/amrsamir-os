@@ -62,7 +62,7 @@ export default async function ProjectPage({ params }: PageProps<"/[door]/work/[s
 
       {p.cover ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={p.cover} alt="" className="mt-8 w-full max-w-[900px] rounded-[var(--radius-inner)]" />
+        <img src={p.cover} alt={`${p.title}, cover image`} data-zoom className="mt-8 w-full max-w-[900px] rounded-[var(--radius-inner)]" />
       ) : null}
 
       {p.facts.length ? (

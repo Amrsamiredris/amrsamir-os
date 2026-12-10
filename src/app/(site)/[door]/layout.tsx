@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { Window } from "@/components/Window";
 import { DoorSidebar } from "@/components/DoorSidebar";
+import { WindowBehaviour } from "@/components/WindowBehaviour";
 import { DOOR_SLUGS, DOORS, isDoor } from "@/lib/doors";
 import { getDoor } from "@/lib/content";
 
@@ -14,7 +15,8 @@ export default async function DoorLayout({ children, params }: LayoutProps<"/[do
   if (!isDoor(door)) notFound();
   const content = await getDoor(door);
   return (
-    <div className="door-stage">
+    <div className="door-stage" data-max="false">
+      <WindowBehaviour closeHref="/" />
       <Window
         title={content.title}
         className="door-win"

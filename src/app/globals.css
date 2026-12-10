@@ -19,16 +19,19 @@
   --wall-ink: #2a2e37;
 
   --label: #15161a;
-  --label-2: #464b55;
-  --label-3: #646a76;
+  --label-2: #40444d;
+  --label-3: #575c67; /* AA on frosted glass over the dither */
   --hairline: rgb(20 22 26 / 0.12);
   --hairline-strong: rgb(20 22 26 / 0.2);
 
-  --glass: rgb(248 249 251 / 0.68);
-  --glass-strong: rgb(250 250 252 / 0.86);
-  --glass-sidebar: rgb(236 238 243 / 0.62);
+  --glass: rgb(250 250 252 / 0.97);
+  --glass-strong: rgb(252 252 253 / 0.97);
+  --glass-sidebar: rgb(240 241 245 / 0.9);
+  --glass-chrome: rgb(248 249 251 / 0.72); /* menu bar + dock keep the see-through look */
   --glass-edge: rgb(255 255 255 / 0.75);
   --blur: blur(28px) saturate(170%);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
 
   --classic-bg: #ffffff;
   --classic-ink: #000000;
@@ -69,9 +72,10 @@
     --label-3: #9298a5;
     --hairline: rgb(255 255 255 / 0.1);
     --hairline-strong: rgb(255 255 255 / 0.18);
-    --glass: rgb(30 32 38 / 0.66);
-    --glass-strong: rgb(34 36 42 / 0.88);
-    --glass-sidebar: rgb(40 42 50 / 0.55);
+    --glass: rgb(28 30 36 / 0.94);
+    --glass-strong: rgb(32 34 40 / 0.97);
+    --glass-sidebar: rgb(36 38 46 / 0.9);
+    --glass-chrome: rgb(30 32 38 / 0.66);
     --glass-edge: rgb(255 255 255 / 0.12);
     --danger: #ff8a7a;
     --chart-ink: #aab3c5;
@@ -99,6 +103,9 @@ body {
   font-size: 15px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-kerning: normal;
 }
 
 ::selection {
@@ -166,7 +173,7 @@ body {
   gap: 4px;
   padding: 0 10px;
   font-size: 13px;
-  background: var(--glass);
+  background: var(--glass-chrome);
   -webkit-backdrop-filter: var(--blur);
   backdrop-filter: var(--blur);
   border-bottom: 0.5px solid var(--hairline);
@@ -231,7 +238,7 @@ body {
   gap: 6px;
   padding: 7px 9px;
   border-radius: 22px;
-  background: var(--glass);
+  background: var(--glass-chrome);
   -webkit-backdrop-filter: var(--blur);
   backdrop-filter: var(--blur);
   box-shadow: var(--shadow-chip), inset 0 0.5px 0 var(--glass-edge);
@@ -474,6 +481,10 @@ a:active .app-icon {
 .subtle {
   color: var(--label-3);
 }
+/* key/value labels sit on glass over the busiest dither: one step darker */
+dt.subtle {
+  color: var(--label-2);
+}
 .accent-ink {
   color: var(--accent-ink);
 }
@@ -599,8 +610,9 @@ a:active .app-icon {
   background: var(--hairline);
 }
 .door-sidebar a[aria-current="page"] {
-  background: color-mix(in srgb, var(--accent) 16%, transparent);
-  color: var(--accent-ink);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  /* pulled toward the label colour so it stays AA on the tinted pill */
+  color: color-mix(in srgb, var(--accent-ink) 78%, var(--label));
   font-weight: 600;
 }
 .sidebar-heading {
@@ -674,35 +686,82 @@ a:active .app-icon {
   }
 }
 
-@media (max-height: 820px) {
+@media (max-height: 820px), (max-width: 1239px) {
   .desk-clock {
     display: none;
   }
 }
 
+/* Desktop icons fill a column from the top right, then wrap leftwards into a new column
+   (like Finder) instead of running under the dock on short screens. */
+.desk-icons {
+  position: absolute;
+  top: 18px;
+  right: 14px;
+  bottom: 14px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap-reverse;
+  align-content: flex-start;
+  gap: 4px 6px;
+}
 .desk-icon {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   width: 92px;
-  padding: 6px 4px;
+  padding: 6px 2px 4px;
   border-radius: 8px;
   text-align: center;
   font-size: 12px;
   font-weight: 500;
   color: var(--label);
+  outline: none;
 }
-.desk-icon span:last-child {
+.desk-label {
+  line-height: 1.45;
+  max-width: 88px;
+}
+/* The pill hugs each wrapped line, like a macOS desktop label */
+.desk-label > span {
   padding: 1px 6px;
   border-radius: 4px;
   background: var(--glass-strong);
   box-shadow: 0 0 0 0.5px var(--hairline);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background 140ms ease, color 140ms ease;
 }
-.desk-icon:hover span:last-child,
-.desk-icon:focus-visible span:last-child {
+.desk-icon .app-icon {
+  transition: transform 220ms var(--ease-spring), filter 220ms ease;
+}
+.desk-icon:hover .app-icon {
+  transform: translateY(-2px) scale(1.04);
+  filter: drop-shadow(0 8px 10px rgb(16 18 24 / 0.22));
+}
+.desk-icon:focus-visible .app-icon {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 3px;
+  border-radius: 13px;
+}
+.desk-icon:hover .desk-label > span,
+.desk-icon:focus-visible .desk-label > span {
   background: var(--accent);
   color: #fff;
+  box-shadow: none;
+}
+
+/* A scroll area cut by its window: fade the last rows so the cut reads as "more below" */
+.scroll-fade {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 44px), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 44px), transparent);
+  scrollbar-gutter: stable;
+}
+.scroll-fade:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: -2px;
 }
 
 /* Finder list */
@@ -853,7 +912,8 @@ a:active .app-icon {
 }
 .widget {
   border-radius: 22px;
-  background: var(--glass);
+  /* stronger glass: phone widgets sit on the busiest part of the dither */
+  background: var(--glass-strong);
   -webkit-backdrop-filter: var(--blur);
   backdrop-filter: var(--blur);
   box-shadow: var(--shadow-chip), inset 0 0.5px 0 var(--glass-edge);
@@ -875,6 +935,7 @@ a:active .app-icon {
     --glass: rgb(248 249 251 / 0.97);
     --glass-strong: rgb(250 250 252 / 1);
     --glass-sidebar: rgb(238 240 244 / 1);
+    --glass-chrome: rgb(248 249 251 / 0.97);
   }
 }
 
@@ -951,7 +1012,7 @@ a:active .app-icon {
   max-width: 40px;
   object-fit: contain;
   filter: brightness(0);
-  opacity: 0.62;
+  opacity: 0.78;
 }
 .brand-word {
   font-family: var(--font-display);
@@ -960,7 +1021,7 @@ a:active .app-icon {
   letter-spacing: -0.02em;
   white-space: nowrap;
   color: var(--label);
-  opacity: 0.62;
+  opacity: 0.8;
 }
 @media (prefers-color-scheme: dark) {
   .brand-logo {
@@ -972,15 +1033,17 @@ a:active .app-icon {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  /* No auto-scroll: one row the visitor can scroll sideways, so the strip never grows tall */
   .brand-strip {
-    -webkit-mask-image: none;
-    mask-image: none;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .brand-strip::-webkit-scrollbar {
+    display: none;
   }
   .brand-track {
     animation: none;
-    flex-wrap: wrap;
-    width: auto;
-    gap: 18px 32px;
+    padding-inline: 24px;
   }
   .brand-item[aria-hidden="true"] {
     display: none;
@@ -1077,4 +1140,222 @@ a:active .app-icon {
   backdrop-filter: var(--blur);
   box-shadow: var(--shadow-chip);
 }
+}
+
+
+/* ==================================================================
+   v2 polish: sharper surfaces, smoother motion (ported ideas from the
+   Yaya Ehsan desktop portfolio, re-done in this design system)
+================================================================== */
+
+/* Crisper window edge: a 1px top highlight plus a tighter contact shadow */
+.win {
+  box-shadow: var(--shadow-win), inset 0 1px 0 var(--glass-edge);
+}
+.win-title {
+  letter-spacing: -0.005em;
+}
+
+/* Window opens like a Mac window: quick scale-up from slightly small */
+@keyframes win-open {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.965);
+  }
+}
+.door-win {
+  animation: win-open 420ms var(--ease-out) both;
+  transform-origin: 50% 85%;
+  will-change: transform;
+}
+
+/* Each page inside a window slides up a touch when you switch with the sidebar */
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.door-content.page-in {
+  animation: page-in 360ms var(--ease-out) both;
+}
+
+/* Double-click the title bar: zoom to the whole desktop */
+@media (min-width: 1024px) {
+  .door-win {
+    transition: width 380ms var(--ease-out);
+  }
+  .door-stage[data-max="true"] {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  .door-stage[data-max="true"] .door-win {
+    width: 100%;
+  }
+  .door-win .win-bar {
+    cursor: default;
+  }
+}
+
+/* Traffic lights show their glyph on hover, like macOS */
+.traffic:hover .t-close::before,
+.traffic:hover .t-min::before,
+.traffic:hover .t-max::before {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+  color: rgb(0 0 0 / 0.55);
+}
+.traffic:hover .t-close::before {
+  content: "×";
+  font-size: 11px;
+}
+.traffic:hover .t-min::before {
+  content: "−";
+}
+.traffic:hover .t-max::before {
+  content: "+";
+}
+
+/* Buttons and links: small, quick feedback */
+.btn {
+  transition: transform 160ms var(--ease-spring), background 140ms ease, box-shadow 160ms ease;
+}
+.btn:hover {
+  box-shadow: var(--shadow-chip), 0 8px 18px -12px rgb(16 18 24 / 0.45);
+}
+.btn-primary:hover {
+  filter: brightness(1.06);
+}
+
+/* Magnetic letters on big names */
+.mag {
+  display: inline;
+}
+.mag-w {
+  display: inline-block;
+  white-space: nowrap;
+}
+.mag-l {
+  display: inline-block;
+  transform-origin: 50% 85%;
+  transition: transform 220ms var(--ease-out), margin 220ms var(--ease-out), color 260ms ease;
+  will-change: transform;
+}
+.mag-l[data-hot="true"] {
+  color: var(--accent-ink);
+}
+[data-door="home"] .mag-l[data-hot="true"] {
+  color: var(--label-2);
+}
+
+/* Zoomable images */
+img[data-zoom] {
+  cursor: zoom-in;
+  transition: transform 300ms var(--ease-out), box-shadow 300ms ease;
+}
+img[data-zoom]:hover {
+  transform: scale(1.006);
+  box-shadow: 0 18px 40px -24px rgb(16 18 24 / 0.5);
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 56px 72px;
+  background: rgb(12 13 16 / 0.9);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 220ms ease, visibility 0s linear 220ms;
+}
+.lightbox[data-open="true"] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 220ms ease;
+}
+.lightbox img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.7);
+  animation: lb-in 320ms var(--ease-out) both;
+}
+@keyframes lb-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+.lb-btn {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 30px;
+  line-height: 1;
+  background: rgb(255 255 255 / 0.08);
+  transition: background 140ms ease;
+}
+.lb-btn:hover {
+  background: rgb(255 255 255 / 0.18);
+}
+.lb-close {
+  top: 14px;
+  right: 14px;
+  font-size: 26px;
+}
+.lb-prev {
+  left: 14px;
+}
+.lb-next {
+  right: 14px;
+}
+.lb-count {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  translate: -50% 0;
+  color: rgb(255 255 255 / 0.7);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 700px) {
+  .lightbox {
+    padding: 64px 12px 80px;
+  }
+  .lb-prev,
+  .lb-next {
+    top: auto;
+    bottom: 14px;
+  }
+}
+
+/* Mobile: home-screen icons and widgets get the same springy press */
+@media (hover: none) {
+  .app-icon {
+    transition: transform 160ms var(--ease-spring);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .door-win,
+  .door-content.page-in,
+  .lightbox img {
+    animation: none !important;
+  }
+  .mag-l {
+    transition: none;
+  }
 }
