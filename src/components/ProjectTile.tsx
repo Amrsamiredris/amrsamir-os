@@ -18,7 +18,9 @@ export function ProjectTile({ href, title, summary, meta, cover, color }: Tile) 
           // eslint-disable-next-line @next/next/no-img-element
           <img src={cover} alt="" loading="lazy" />
         ) : (
-          <div className="tile-cover-fallback" aria-hidden="true" />
+          <div className="tile-cover-fallback" aria-hidden="true">
+            <span>{title}</span>
+          </div>
         )}
       </div>
       <div className="tile-body">

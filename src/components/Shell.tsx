@@ -7,6 +7,7 @@ import { motion, useMotionValue, useSpring, useTransform, useReducedMotion, type
 import { Wallpaper } from "./Wallpaper";
 import { AppIcon, APPS, type AppKey } from "./AppIcon";
 import { TrackedLink } from "./TrackedLink";
+import { Lightbox } from "./Lightbox";
 import { useNow } from "@/lib/useNow";
 import { DOORS, isDoor } from "@/lib/doors";
 
@@ -32,6 +33,7 @@ export function Shell({ children, name, availability }: ShellProps) {
         {children}
       </main>
       <Dock pathname={pathname} />
+      <Lightbox />
     </div>
   );
 }

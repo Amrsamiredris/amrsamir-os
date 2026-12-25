@@ -10,6 +10,7 @@ import { DOORS, type DoorSlug } from "@/lib/doors";
 import { EventPool } from "./EventPool";
 import { TrackedLink } from "./TrackedLink";
 import { BrandStrip } from "./BrandStrip";
+import { MagneticText } from "./MagneticText";
 import type { PoolEvent } from "@/lib/pool";
 
 
@@ -64,7 +65,7 @@ export function HomeDesktop(props: Props) {
         }}
         render={(barProps) => (
           <Window title="Events I've delivered" barProps={barProps} headingId="featured-title">
-            <div className="max-h-[min(360px,40vh)] overflow-y-auto">
+            <div className="scroll-fade max-h-[min(360px,40vh)] overflow-y-auto" tabIndex={0} aria-label="Events list, scrollable">
               <EventPool events={props.events} />
             </div>
           </Window>
@@ -96,7 +97,8 @@ export function HomeDesktop(props: Props) {
         z={z("clock")}
         onFocus={front}
         delay={0.24}
-        style={{ left: "2.4vw", bottom: 24, width: 220 }}
+        // Beside the Now window, clear of the About window and the desktop icons
+        style={{ left: "calc(4vw + clamp(420px, 38vw, 560px) + 390px)", bottom: 24, width: 220 }}
         render={(barProps) => (
           <ClassicWindow title="Clock 1.0" barProps={barProps}>
             <ClassicClock />
@@ -141,8 +143,10 @@ function Draggable({
       dragElastic={0.08}
       dragConstraints={area}
       onPointerDownCapture={() => onFocus(id)}
-      initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.96, filter: "blur(8px)" }}
-      animate={reduce ? { opacity: 1 } : { opacity: 1, scale: 1, filter: "blur(0px)", transitionEnd: { filter: "none" } }}
+      // No blur in the start state: the server can't know the visitor's motion setting, and a
+      // blurred first frame stayed blurred for reduced-motion visitors.
+      initial={{ opacity: 0, scale: 0.97, y: 6 }}
+      animate={{ opacity: 1, scale: 1, y: 0 }}
       transition={reduce ? { duration: 0.2 } : { type: "spring", bounce: 0, duration: 0.6, delay }}
     >
       {render({
@@ -173,7 +177,9 @@ function AboutBody({ name, headline, about, location, languages, brands, compani
           {initials}
         </div>
         <div className="min-w-0">
-          <h1 className="display text-[clamp(40px,4.4vw,60px)]">{name}</h1>
+          <h1 className="display text-[clamp(40px,4.4vw,60px)]">
+            <MagneticText text={name} />
+          </h1>
         </div>
       </div>
       <p className="mt-5 text-[19px] leading-[1.35] font-medium tracking-[-0.01em]" style={{ fontFamily: "var(--font-display)" }}>
@@ -258,22 +264,22 @@ const ICONS: { app: AppKey; label: string; href: string; download?: boolean; ext
 
 function DesktopIcons() {
   return (
-    <nav aria-label="Desktop" className="absolute top-5 right-4 z-[5] flex flex-col gap-2">
+    <nav aria-label="Desktop" className="desk-icons">
       {ICONS.map((i) =>
         i.external ? (
           <TrackedLink key={i.label} event="company_click" props={{ company: i.label, from: "desktop-icon" }} href={i.href} target="_blank" rel="noopener" className="desk-icon">
             <AppIcon app={i.app} size={52} />
-            <span>{i.label}</span>
+            <span className="desk-label"><span>{i.label}</span></span>
           </TrackedLink>
         ) : i.download ? (
           <a key={i.label} href={i.href} className="desk-icon" download>
             <AppIcon app={i.app} size={52} />
-            <span>{i.label}</span>
+            <span className="desk-label"><span>{i.label}</span></span>
           </a>
         ) : (
           <Link key={i.label} href={i.href} className="desk-icon">
             <AppIcon app={i.app} size={52} />
-            <span>{i.label}</span>
+            <span className="desk-label"><span>{i.label}</span></span>
           </Link>
         ),
       )}

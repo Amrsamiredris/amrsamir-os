@@ -5,6 +5,7 @@ import { getBrands, getDoor, getEvents, getProjects } from "@/lib/content";
 import { EventPool } from "@/components/EventPool";
 import { BrandStrip } from "@/components/BrandStrip";
 import { DOORS, type DoorSlug } from "@/lib/doors";
+import { MagneticText } from "@/components/MagneticText";
 
 export async function generateMetadata({ params }: PageProps<"/[door]">): Promise<Metadata> {
   const { door } = (await params) as { door: DoorSlug };
@@ -30,7 +31,9 @@ export default async function DoorOverview({ params }: PageProps<"/[door]">) {
   return (
     <>
       <header className="measure">
-        <h1 className="display accent-ink text-[clamp(52px,8vw,104px)]">{content.title}</h1>
+        <h1 className="display accent-ink text-[clamp(52px,8vw,104px)]">
+          <MagneticText text={content.title} reach={180} />
+        </h1>
         <p className="mt-4 text-[22px] leading-[1.25] font-semibold tracking-[-0.015em]" style={{ fontFamily: "var(--font-display)" }}>
           {content.tagline}
         </p>
